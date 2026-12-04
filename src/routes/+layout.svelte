@@ -6,6 +6,7 @@
 
   const nav = [
     { href: '/', label: 'home' },
+    { href: '/services', label: 'services' },
     { href: '/work', label: 'work' },
     { href: '/writing', label: 'writing' },
     { href: '/about', label: 'about' }
@@ -18,7 +19,7 @@
     '@type': 'Person',
     name: config.site.name,
     url: config.site.url,
-    jobTitle: 'Full-stack Engineer & Digital Solutions Provider',
+    jobTitle: 'Solution Architect',
     email: `mailto:${config.contact.email}`,
     sameAs: [config.github.profileUrl, config.contact.linkedinUrl, config.devto.profileUrl]
   };
