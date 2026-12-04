@@ -1,7 +1,11 @@
 <script>
   import Seo from '$lib/Seo.svelte';
-  import { demos, screenshotPath } from '$lib/demos.js';
+  import DemoMockup from '$lib/components/DemoMockup.svelte';
+  import { demos } from '$lib/demos.js';
   import { bookingUrl } from '$lib/services.js';
+
+  export let data;
+  $: shots = data.shots ?? {};
 </script>
 
 <Seo
@@ -35,25 +39,23 @@
     {#each demos as d}
       <li id={d.slug} style="scroll-margin-top: 24px;">
         <article class="card-raised overflow-hidden" aria-labelledby="{d.slug}-title">
-          <div class="shot shot-{d.hue}">
-            {#if d.screenshot}
+          <figure class="shot shot-{d.hue}">
+            {#if shots[d.slug]}
               <img
-                src={screenshotPath(d.slug)}
+                src={shots[d.slug].src}
                 alt="Screenshot of the {d.name} demo"
-                width="1600"
-                height="1000"
+                width={shots[d.slug].width}
+                height={shots[d.slug].height}
                 loading="lazy"
                 decoding="async"
               />
             {:else}
-              <div class="shot-placeholder" aria-hidden="true">
-                <div class="shot-chrome">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="shot-label font-mono">{d.slug}</div>
+              <div aria-hidden="true">
+                <DemoMockup kind={d.mockup} title={d.slug} />
               </div>
+              <figcaption class="sr-only">{d.mockupAlt}</figcaption>
             {/if}
-          </div>
+          </figure>
 
           <div class="p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
@@ -61,11 +63,14 @@
                 proves: {d.offerLabel}
               </a>
               <span class="status" class:status-done={d.status !== 'In progress'}>
-                <span class="status-mark" aria-hidden="true"></span>{d.status}{#if d.statusDetail}<span style="color: var(--muted);">&nbsp;· {d.statusDetail}</span>{/if}
+                <span class="status-mark" aria-hidden="true"></span>{d.status}
               </span>
             </div>
 
             <h2 id="{d.slug}-title" class="section-title">{d.name}</h2>
+            {#if d.statusDetail}
+              <p class="font-mono" style="font-size: 12px; color: var(--muted); margin: 6px 0 0;">{d.statusDetail}</p>
+            {/if}
 
             <ul class="mt-3 space-y-1.5" style="font-size: 15px; line-height: 1.6; list-style: none; padding: 0; margin-bottom: 0;">
               {#each d.lines as line}
@@ -117,6 +122,8 @@
 <style>
   .shot {
     position: relative;
+    margin: 0;
+    container-type: inline-size;
     aspect-ratio: 16 / 9;
     border-bottom: 1px solid var(--line);
     overflow: hidden;
@@ -154,32 +161,6 @@
       radial-gradient(100% 80% at 100% 100%, var(--accent-soft) 0%, transparent 60%),
       linear-gradient(20deg, var(--bg), var(--bg-card));
   }
-  .shot-placeholder {
-    position: absolute;
-    inset: 12% 10% -6% 10%;
-    border: 1px solid var(--line);
-    border-radius: 8px 8px 0 0;
-    background: color-mix(in srgb, var(--bg-card) 70%, transparent);
-    box-shadow: var(--shadow-raised);
-  }
-  .shot-chrome {
-    display: flex;
-    gap: 6px;
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .shot-chrome span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--line);
-  }
-  .shot-label {
-    padding: 16px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
   .offer-link {
     display: inline-flex;
     align-items: center;
@@ -202,6 +183,7 @@
     border-radius: 999px;
     border: 1px solid var(--line);
     color: var(--ink);
+    white-space: nowrap;
   }
   .status-mark {
     width: 8px;

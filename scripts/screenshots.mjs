@@ -71,6 +71,17 @@ async function main() {
       for (const p of PAGES) {
         await page.goto(base + p.path, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
+        // Scroll through once so lazy-loaded images below the fold load before the full-page capture.
+        await page.evaluate(async () => {
+          for (let y = 0; y < document.body.scrollHeight; y += 600) {
+            window.scrollTo(0, y);
+            await new Promise((r) => setTimeout(r, 60));
+          }
+          window.scrollTo(0, 0);
+          await Promise.all(
+            [...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => (i.onload = i.onerror = r)))
+          );
+        });
         await page.waitForTimeout(400);
         const suffix = THEME === 'dark' ? '-dark' : '';
         const file = `${OUT_DIR}/${p.name}-${vp.width}${suffix}.png`;

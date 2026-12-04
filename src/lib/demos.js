@@ -1,7 +1,9 @@
 // Demo projects shown on /demos. Edit copy and status here; the page reads only this file.
 //
-// Screenshots: save a desktop capture as static/demos/<slug>-desktop.png (about 1600 x 1000),
-// then set `screenshot: true` on that demo. Until then the card shows a gradient placeholder.
+// Screenshots: save a desktop capture as static/demos/<slug>-desktop.png (or .webp, under
+// about 250 KB) and rebuild. The page is
+// prerendered and picks the file up automatically (src/routes/demos/+page.server.js). Without a
+// file, the card shows a designed mockup (src/lib/components/DemoMockup.svelte, keyed by `mockup`).
 //
 // `offer` links each demo to the fixed-price offer it proves (ids in $lib/services.js).
 // Demo businesses are fictional and labelled as such on the page.
@@ -9,6 +11,9 @@
 export const demos = [
   {
     slug: 'gmail-ai-triage',
+    mockup: 'inbox',
+    mockupAlt:
+      'Illustration: a Gmail inbox where each email carries a Lead, Support, Invoice or Newsletter label, a lead shows a Draft ready chip, and a Google Sheet row logs each message.',
     name: 'Gmail AI triage',
     offer: 'workspace-automation',
     offerLabel: 'Google Workspace and Apps Script automation',
@@ -20,11 +25,13 @@ export const demos = [
     tech: ['Apps Script', 'Gemini', 'Gmail', 'Google Sheets'],
     status: 'Built and tested',
     statusDetail: '13 automated tests',
-    screenshot: false,
     hue: 'a'
   },
   {
-    slug: 'clinic-ai-assistant',
+    slug: 'clinic-chatbot',
+    mockup: 'chat',
+    mockupAlt:
+      'Illustration: the Margalla Smile Dental website with a chat assistant answering a question about clinic hours and offering to take a booking request.',
     name: 'Clinic website with AI chat assistant',
     offer: 'ai-chatbot',
     offerLabel: 'AI chatbot for small businesses',
@@ -35,12 +42,15 @@ export const demos = [
       'Visitors can leave a booking request, which reaches the clinic for follow-up.'
     ],
     tech: ['Next.js', 'AI chat', 'Booking requests'],
-    status: 'In progress',
-    screenshot: false,
+    status: 'Built and tested',
+    statusDetail: '21 automated tests',
     hue: 'b'
   },
   {
-    slug: 'real-estate-landing',
+    slug: 'real-estate',
+    mockup: 'listings',
+    mockupAlt:
+      'Illustration: the Blue Area Realty landing page with a search hero, three property listing cards and a WhatsApp button.',
     name: 'Real-estate landing page',
     offer: 'landing-page',
     offerLabel: 'Landing page or small web app',
@@ -51,12 +61,15 @@ export const demos = [
       'Built for search and accessibility: clean markup, fast loads, keyboard friendly.'
     ],
     tech: ['Next.js', 'SEO', 'Accessibility'],
-    status: 'In progress',
-    screenshot: false,
+    status: 'Built and tested',
+    statusDetail: '17 automated tests, 0 accessibility violations',
     hue: 'c'
   },
   {
     slug: 'trading-indicators',
+    mockup: 'chart',
+    mockupAlt:
+      'Illustration: a candlestick chart with a moving-average ribbon, volatility bands, buy and sell markers, and an alert notification.',
     name: 'TradingView and MT5 indicators',
     offer: 'tradingview-indicator',
     offerLabel: 'TradingView indicator with alerts',
@@ -66,16 +79,12 @@ export const demos = [
       'Includes an MT4 to MT5 conversion example.'
     ],
     tech: ['Pine Script', 'MQL5', 'MT4 to MT5'],
-    status: 'Built',
+    status: 'Built and tested',
+    statusDetail: '11 automated tests',
     note: 'Charts and alerts only. No trade execution, and not investment advice.',
-    screenshot: false,
     hue: 'd'
   }
 ];
-
-export function screenshotPath(slug) {
-  return `/demos/${slug}-desktop.png`;
-}
 
 export function demoForOffer(offerId) {
   return demos.find((d) => d.offer === offerId);
