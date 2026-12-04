@@ -46,7 +46,7 @@
 
 <Seo
   title="Naushad Punjani | Solution Architect for web apps, AI automation and trading tools"
-  description="Naushad Punjani is a Solution Architect who designs and ships production systems for clients, leading an AI-assisted team. Fixed-price automation, AI chatbots, web apps and TradingView indicators."
+  description="Naushad Punjani is a Solution Architect who designs and ships production systems for clients, directing a team of AI agents. Fixed-price automation, AI chatbots, web apps and TradingView indicators."
   path="/"
 />
 
@@ -67,7 +67,7 @@
       </div>
 
       <p style="font-size: 16px; line-height: 1.7; max-width: 540px;">
-        I design and ship production systems for clients, then lead an AI-assisted team that builds, tests and reviews them. Backend systems, API integrations, automation, and the connective tissue between what a spec promises and what the software actually does. Things that work in production, not just in the demo.
+        I design and ship production systems for clients, then a team of AI agents I direct and review builds and tests them. Backend systems, API integrations, automation, and the connective tissue between what a spec promises and what the software actually does. Things that work in production, not just in the demo.
       </p>
 
       <div class="flex gap-4 mt-7 font-mono" style="font-size: 13px;">

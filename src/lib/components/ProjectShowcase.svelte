@@ -7,7 +7,7 @@
       kicker: 'AI AGENTS · INTERNAL PRODUCT',
       category: 'Agent Operations · Architecture',
       name: 'Mission Control',
-      status: 'live',
+      status: 'ongoing',
       sub: 'An AI agent team run from one task board, with a human in charge.',
       desc: `Internal product, designed and built in-house. AI agents plan, build, review and
              security-check software, while <b>approvals and budgets stay with the founder</b>.
@@ -190,8 +190,8 @@
     </div>
     <h1 class="title">Showcase <span class="amp">&amp;</span> Field Notes</h1>
     <p class="lede">
-      A working logbook of systems I've designed and shipped — from
-      <em>offline-first retail software</em> to relationship and support tooling.
+      A working logbook of systems I've designed as a Solution Architect and shipped, from
+      <em>AI agent operations</em> and offline-first retail software to support tooling.
       Each plate is a build, not a mockup.
     </p>
     <div class="legend">

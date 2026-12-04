@@ -25,7 +25,7 @@
   </div>
 
   <p style="font-size: 16px; line-height: 1.7; max-width: 560px;">
-    I design the solution, then lead an AI-assisted team that builds, tests and reviews it. You
+    I design the solution, then a team of AI agents I direct and review builds and tests it. You
     deal with me from the first call to handover. Prices below are starting points; I confirm a
     fixed price in writing after a short call about your exact needs.
   </p>
@@ -80,6 +80,6 @@
   </div>
 
   <div class="font-mono mt-5" style="font-size: 11px; color: var(--muted);">
-    {config.contact.email} · islamabad (gmt+5) · usually replies within a day
+    {config.contact.email} · islamabad (gmt+5)
   </div>
 </section>

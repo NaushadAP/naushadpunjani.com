@@ -6,7 +6,7 @@
   const architecture = [
     { name: 'App', detail: 'Next.js (TypeScript) on Cloudflare Workers through the OpenNext adapter.' },
     { name: 'Data', detail: 'Cloudflare D1 (SQLite) with versioned migrations.' },
-    { name: 'Login', detail: 'Cloudflare Access in front of the app. The Worker verifies the Access token on every request, and only the founder can sign in.' },
+    { name: 'Login', detail: 'Cloudflare Access in front of the app. The Worker verifies the Access token on every request.' },
     { name: 'Agent API', detail: 'Each agent calls the API with its own token. The server keeps only a hash of each token, never the raw key, and each token maps to exactly one agent.' },
     { name: 'Budgets', detail: 'Each agent has a monthly token budget under a company cap. An agent that reaches its limit is paused and has to report instead of continuing.' },
     { name: 'Approvals', detail: 'Enforced on the server. Agents can request an approval; only the human can grant or deny it. No agent can approve its own or another agent\'s request.' },
@@ -36,7 +36,7 @@
   </div>
 
   <p style="font-size: 16px; line-height: 1.7; max-width: 580px;">
-    Mission Control is my own product, not client work. It is the system my AI-assisted team runs
+    Mission Control is my own product, not client work. It is the system my team of AI agents runs
     on, and the clearest example of how I design software: tight boundaries, small parts, and
     nothing important left to trust.
   </p>
@@ -74,7 +74,7 @@
     <ul class="list-disc list-inside space-y-1">
       <li><span class="marker">898 automated tests</span>, all passing</li>
       <li>A security audit on every stage, before every deploy</li>
-      <li>Live in production on Cloudflare's free tier, behind single sign-on</li>
+      <li>Runs on Cloudflare behind single sign-on</li>
     </ul>
 
     <div class="flex flex-wrap gap-1.5 pt-2">

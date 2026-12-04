@@ -4,7 +4,7 @@
 
 <Seo
   title="About — Naushad Punjani"
-  description="About Naushad Punjani, a Solution Architect in Islamabad, Pakistan, who designs and ships production systems for clients with an AI-assisted team."
+  description="About Naushad Punjani, a Solution Architect in Islamabad, Pakistan, who designs and ships production systems for clients with a team of AI agents he directs and reviews."
   path="/about"
 />
 
@@ -15,7 +15,7 @@
     <p>
       I'm a Solution Architect based in Islamabad, Pakistan, with 5+ years of experience building
       and shipping software for teams that need things to actually work in production. I design
-      systems for clients and lead an AI-assisted team that builds, tests and reviews them: web
+      systems for clients, and a team of AI agents I direct and review builds and tests them: web
       apps, automation, AI chatbots, and the API integrations that hold everything together.
     </p>
 
@@ -34,7 +34,7 @@
 
     <h2 class="text-xl font-semibold pt-4">What I'm good at</h2>
     <ul class="list-disc list-inside space-y-1">
-      <li>Building and shipping SaaS products and digital solutions end-to-end</li>
+      <li>Solution architecture: designing systems and shipping them end to end</li>
       <li>Laravel and Node back-end development</li>
       <li>React and Vue front-ends</li>
       <li>REST API design and third-party integration</li>
@@ -51,7 +51,7 @@
 
     <h2 class="text-xl font-semibold pt-4">Get in touch</h2>
     <p>
-      I take on client projects as a Solution Architect, leading an AI-assisted team from first
+      I take on client projects as a Solution Architect, directing a team of AI agents from first
       design to launch. Start with one of my <a class="link" href="/services">fixed-price builds</a>,
       or tell me about something bigger. The fastest way to reach me is
       <a class="link" href="mailto:napunjani@gmail.com">napunjani@gmail.com</a> or
