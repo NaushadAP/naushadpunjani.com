@@ -3,6 +3,39 @@
   // Status options: 'live' | 'shipped' | 'build' | 'ongoing'
   const projects = [
     {
+      fig: '00',
+      kicker: 'AI AGENTS · INTERNAL PRODUCT',
+      category: 'Agent Operations · Architecture',
+      name: 'Mission Control',
+      status: 'ongoing',
+      sub: 'An AI agent team run from one task board, with a human in charge.',
+      desc: `Internal product, designed and built in-house. AI agents plan, build, review and
+             security-check software, while <b>approvals and budgets stay with the founder</b>.
+             Next.js on Cloudflare Workers with D1, per-agent tokens and budgets, server-enforced
+             approvals, signed email alerts and a daily digest.`,
+      stack: ['Next.js', 'Cloudflare Workers', 'D1', 'Cloudflare Access', 'Apps Script'],
+      annot: 'no agent can approve its own work',
+      links: [{ label: 'Case study', href: '/work/mission-control', lead: true }],
+      diagram: `
+        <svg viewBox="0 0 300 150" fill="none" stroke="var(--ink)" stroke-width="1.4">
+          <rect x="20" y="30" width="56" height="20" rx="2"/>
+          <rect x="20" y="58" width="56" height="20" rx="2"/>
+          <rect x="20" y="86" width="56" height="20" rx="2"/>
+          <text x="25" y="43" font-family="var(--mono)" font-size="6.5" fill="var(--ink)" stroke="none">agent·build</text>
+          <text x="25" y="71" font-family="var(--mono)" font-size="6.5" fill="var(--ink)" stroke="none">agent·review</text>
+          <text x="25" y="99" font-family="var(--mono)" font-size="6.5" fill="var(--ink)" stroke="none">agent·audit</text>
+          <path d="M76 40 L118 66 M76 68 h42 M76 96 L118 70" stroke="var(--blue)" stroke-dasharray="3 3"/>
+          <rect x="118" y="48" width="70" height="40" rx="3"/>
+          <text x="126" y="64" font-family="var(--mono)" font-size="7" fill="var(--ink)" stroke="none">WORKER</text>
+          <text x="126" y="76" font-family="var(--mono)" font-size="7" fill="var(--ink)" stroke="none">budget · D1</text>
+          <path d="M188 68 h34" stroke="var(--red)"/>
+          <path d="M216 66 l6 2 l-6 2" stroke="var(--red)"/>
+          <rect x="224" y="52" width="58" height="32" rx="2" fill="var(--red)" fill-opacity=".14" stroke="var(--red)"/>
+          <text x="230" y="66" font-family="var(--mono)" font-size="7" fill="var(--red)" stroke="none">APPROVAL</text>
+          <text x="230" y="77" font-family="var(--mono)" font-size="7" fill="var(--red)" stroke="none">human only</text>
+        </svg>`
+    },
+    {
       fig: '01',
       kicker: 'SaaS · PLATFORM',
       category: 'Point-of-Sale · Retail',
@@ -157,8 +190,8 @@
     </div>
     <h1 class="title">Showcase <span class="amp">&amp;</span> Field Notes</h1>
     <p class="lede">
-      A working logbook of systems I've designed and shipped — from
-      <em>offline-first retail software</em> to relationship and support tooling.
+      A working logbook of systems I've designed as a Solution Architect and shipped, from
+      <em>AI agent operations</em> and offline-first retail software to support tooling.
       Each plate is a build, not a mockup.
     </p>
     <div class="legend">

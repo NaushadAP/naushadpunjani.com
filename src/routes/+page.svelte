@@ -2,12 +2,14 @@
   import { config } from '$lib/config.js';
   import Seo from '$lib/Seo.svelte';
   import DemoBench from '$lib/components/DemoBench.svelte';
+  import ServicesList from '$lib/components/ServicesList.svelte';
+  import { bookingUrl } from '$lib/services.js';
 
   export let data;
   $: featured = data.featured;
 
-  // Public booking link for the get-in-touch section.
-  const calendlyUrl = 'https://calendly.com/napunjani/30min';
+  // Public booking link for the get-in-touch section (kept in $lib/services.js).
+  const calendlyUrl = bookingUrl;
 
   // Easily editable "this week" status — change one line and the home updates.
   const thisWeek = {
@@ -20,7 +22,7 @@
     if (!iso) return '';
     const date = new Date(iso);
     const now = new Date();
-    const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+    const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
     if (diffDays === 0) return 'today';
     if (diffDays === 1) return 'yesterday';
     if (diffDays < 30) return `${diffDays}d ago`;
@@ -43,8 +45,8 @@
 </script>
 
 <Seo
-  title="Naushad Punjani — Full-stack engineer & digital solutions provider"
-  description="Remote full-stack engineer and digital solutions provider. Five years deep in Laravel, Node, and the in-between, building SaaS products for clients worldwide."
+  title="Naushad Punjani | Solution Architect for web apps, AI automation and trading tools"
+  description="Naushad Punjani is a Solution Architect who designs and ships production systems for clients, directing a team of AI agents. Fixed-price automation, AI chatbots, web apps and TradingView indicators."
   path="/"
 />
 
@@ -53,11 +55,11 @@
   <div class="grid gap-8 items-start" style="grid-template-columns: minmax(0, 1fr) 240px;">
     <div>
       <div class="label-mono mb-4">
-        <span class="status-dot"></span>available for remote work · saas &amp; digital solutions
+        <span class="status-dot"></span>taking on client projects · fixed-price builds
       </div>
 
       <h1 class="font-serif" style="font-size: 46px; line-height: 1.05; margin: 0 0 6px; font-weight: 500;">
-        Full-stack engineer &amp; digital solutions provider. Five years deep in <span class="marker">Laravel, Node</span>, and the in-between.
+        Solution Architect for <span class="marker">web apps, AI automation</span> and trading tools.
       </h1>
 
       <div class="font-hand" style="color: var(--accent); font-size: 22px; margin: 6px 0 24px; transform: rotate(-1.5deg); display: inline-block;">
@@ -65,12 +67,13 @@
       </div>
 
       <p style="font-size: 16px; line-height: 1.7; max-width: 540px;">
-        I build and ship SaaS products and digital solutions for teams that need things to work in production, not just in the demo. Day-to-day, that means backend systems, API integrations, and the connective tissue between what a spec promises and what the software actually does — for remote clients as much as for the enterprise systems I work on by day. That's where I live.
+        I design and ship production systems for clients, then a team of AI agents I direct and review builds and tests them. Backend systems, API integrations, automation, and the connective tissue between what a spec promises and what the software actually does. Things that work in production, not just in the demo.
       </p>
 
       <div class="flex gap-4 mt-7 font-mono" style="font-size: 13px;">
-        <a href="/work" class="link">see the work →</a>
-        <a href="mailto:{config.contact.email}" class="link">say hi</a>
+        <a href="/services" class="link">services and prices →</a>
+        <a href="/work" class="link">see the work</a>
+        <a href="#contact" class="link">get in touch</a>
       </div>
     </div>
 
@@ -87,6 +90,33 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<div class="container-prose">
+  <div style="height: 1px; background: var(--line);"></div>
+</div>
+
+<!-- ─── Services ───────────────────────────────────────────────────────── -->
+<section class="container-prose py-12" id="services">
+  <div class="flex items-baseline justify-between mb-2">
+    <h2 class="font-serif" style="font-size: 24px; font-weight: 500;">Fixed-price builds</h2>
+    <a href="/services" class="nav-link">details →</a>
+  </div>
+  <div class="font-hand mb-6" style="color: var(--muted); font-size: 18px;">clear scope · days, not months · 50% upfront</div>
+
+  <ServicesList compact />
+
+  <div class="flex items-center gap-5 flex-wrap mt-6 font-mono" style="font-size: 13px;">
+    <a
+      href={bookingUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      style="padding: 10px 18px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); text-decoration: none;"
+    >
+      book a 30-min call →
+    </a>
+    <a href="/services" class="link">see what each includes</a>
   </div>
 </section>
 
