@@ -27,7 +27,7 @@
     <a href="/work" class="link">work</a> · case study · internal product
   </div>
 
-  <h1 class="font-serif" style="font-size: clamp(32px, 5vw, 42px); line-height: 1.08; margin: 0 0 6px; font-weight: 500;">
+  <h1 class="font-serif" style="font-size: clamp(32px, 5vw, 42px); line-height: 1.08; margin: 0 0 6px; font-weight: 500; text-wrap: balance;">
     Mission Control: an AI agent team run from <span class="marker">one task board</span>.
   </h1>
 
@@ -35,46 +35,55 @@
     agents do the work, a human holds the keys
   </div>
 
-  <p style="font-size: 16px; line-height: 1.7; max-width: 580px;">
+  <p style="font-size: 16px; line-height: 1.7; max-width: 60ch; text-wrap: pretty;">
     Mission Control is my own product, not client work. It is the system my team of AI agents runs
     on, and the clearest example of how I design software: tight boundaries, small parts, and
     nothing important left to trust.
   </p>
 
-  <div class="mt-10 space-y-6 leading-relaxed" style="font-size: 15px;">
-    <h2 class="font-serif" style="font-size: 22px; font-weight: 500;">The problem</h2>
+  <div class="mt-12 space-y-5 leading-relaxed" style="font-size: 16px; text-wrap: pretty;">
+    <h2 class="section-title">The problem</h2>
     <p>
       A solo founder wanted AI agents to plan, build, review and security-check software, without
       giving up control. Agents should move fast on routine work, but spending money, deploying, and
       approving anything had to stay with a human. Usage had to stay inside a fixed monthly budget.
     </p>
 
-    <h2 class="font-serif pt-2" style="font-size: 22px; font-weight: 500;">The architecture</h2>
-    <div class="grid gap-3">
+    <h2 class="section-title pt-6">The architecture</h2>
+    <ul class="grid gap-3 sm:grid-cols-2" style="list-style: none; margin-top: 20px; padding: 0;">
       {#each architecture as a}
-        <div class="card">
-          <div class="label-mono mb-1">{a.name}</div>
-          <p style="font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0;">{a.detail}</p>
-        </div>
+        <li class="card-raised p-5">
+          <div class="label-mono mb-2" style="color: var(--accent);">{a.name}</div>
+          <p style="font-size: 15px; line-height: 1.6; margin: 0;">{a.detail}</p>
+        </li>
       {/each}
-    </div>
+    </ul>
     <p>
       On top of this sit a task board with one owner per task, a chat per project where agents
       reply in their role, usage and logs per agent, and an installable web app for phones.
     </p>
 
-    <h2 class="font-serif pt-2" style="font-size: 22px; font-weight: 500;">How it was delivered</h2>
+    <h2 class="section-title pt-6">How it was delivered</h2>
     <p>
       Every change goes on its own branch, through automated tests, a code review and a security
       audit before anything is deployed. Each stage of the build ended with a security audit, and
       every production deploy and database change waited for the founder's explicit approval.
     </p>
 
-    <h2 class="font-serif pt-2" style="font-size: 22px; font-weight: 500;">Results</h2>
-    <ul class="list-disc list-inside space-y-1">
-      <li><span class="marker">898 automated tests</span>, all passing</li>
-      <li>A security audit on every stage, before every deploy</li>
-      <li>Runs on Cloudflare behind single sign-on</li>
+    <h2 class="section-title pt-6">Results</h2>
+    <ul class="grid gap-3 sm:grid-cols-3" style="list-style: none; margin-top: 20px; padding: 0;">
+      <li class="card-raised p-5">
+        <div class="price" style="font-size: 32px;">898</div>
+        <p style="font-size: 15px; line-height: 1.5; margin: 8px 0 0;">automated tests, all passing</p>
+      </li>
+      <li class="card-raised p-5">
+        <div class="price" style="font-size: 32px;">Every stage</div>
+        <p style="font-size: 15px; line-height: 1.5; margin: 8px 0 0;">security audited, before every deploy</p>
+      </li>
+      <li class="card-raised p-5">
+        <div class="price" style="font-size: 32px;">SSO</div>
+        <p style="font-size: 15px; line-height: 1.5; margin: 8px 0 0;">runs on Cloudflare behind single sign-on</p>
+      </li>
     </ul>
 
     <div class="flex flex-wrap gap-1.5 pt-2">
@@ -86,19 +95,24 @@
 </article>
 
 <div class="container-prose">
-  <div style="height: 1px; background: var(--line);"></div>
+  <div class="divider"></div>
 </div>
 
 <section class="container-prose py-12">
   <div class="label-mono mb-4">
     <span class="status-dot"></span>want something like this?
   </div>
-  <p style="font-size: 15px; line-height: 1.7; max-width: 540px; margin-bottom: 20px;">
+  <p style="font-size: 16px; line-height: 1.7; max-width: 60ch; margin-bottom: 24px; text-wrap: pretty;">
     I design and ship systems like this for clients, from small fixed-price builds to larger
     projects scoped by milestone.
   </p>
-  <div class="flex items-center gap-5 flex-wrap font-mono" style="font-size: 13px;">
-    <a href="/services" class="link">see services and prices →</a>
-    <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="link">book a 30-min call</a>
+  <div class="flex flex-col sm:flex-row sm:items-center gap-x-5 gap-y-2">
+    <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+      book a 30-min call <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="flex items-center gap-x-5">
+      <a href="/services" class="link-action">services and prices</a>
+      <a href="/demos" class="link-action">demos</a>
+    </div>
   </div>
 </section>

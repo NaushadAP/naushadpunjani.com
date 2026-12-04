@@ -52,7 +52,7 @@
 
 <!-- ─── Hero ─────────────────────────────────────────────────────────────── -->
 <section class="container-prose pt-16 pb-8">
-  <div class="grid gap-8 items-start" style="grid-template-columns: minmax(0, 1fr) 240px;">
+  <div class="hero-grid grid gap-8 items-start">
     <div>
       <div class="label-mono mb-4">
         <span class="status-dot"></span>taking on client projects · fixed-price builds
@@ -70,10 +70,11 @@
         I design and ship production systems for clients, then a team of AI agents I direct and review builds and tests them. Backend systems, API integrations, automation, and the connective tissue between what a spec promises and what the software actually does. Things that work in production, not just in the demo.
       </p>
 
-      <div class="flex gap-4 mt-7 font-mono" style="font-size: 13px;">
-        <a href="/services" class="link">services and prices →</a>
-        <a href="/work" class="link">see the work</a>
-        <a href="#contact" class="link">get in touch</a>
+      <div class="flex flex-wrap gap-x-5 mt-6">
+        <a href="/services" class="link-action">services and prices <span aria-hidden="true">&nbsp;→</span></a>
+        <a href="/demos" class="link-action">demos</a>
+        <a href="/work" class="link-action">see the work</a>
+        <a href="#contact" class="link-action">get in touch</a>
       </div>
     </div>
 
@@ -99,24 +100,22 @@
 
 <!-- ─── Services ───────────────────────────────────────────────────────── -->
 <section class="container-prose py-12" id="services">
-  <div class="flex items-baseline justify-between mb-2">
-    <h2 class="font-serif" style="font-size: 24px; font-weight: 500;">Fixed-price builds</h2>
-    <a href="/services" class="nav-link">details →</a>
+  <div class="flex items-baseline justify-between gap-4 mb-1">
+    <h2 class="section-title">Fixed-price builds</h2>
+    <a href="/services" class="nav-link">details <span aria-hidden="true">→</span></a>
   </div>
-  <div class="font-hand mb-6" style="color: var(--muted); font-size: 18px;">clear scope · days, not months · 50% upfront</div>
+  <div class="font-hand mb-6" style="color: var(--muted); font-size: 19px;">clear scope · days, not months · 50% upfront</div>
 
   <ServicesList compact />
 
-  <div class="flex items-center gap-5 flex-wrap mt-6 font-mono" style="font-size: 13px;">
-    <a
-      href={bookingUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      style="padding: 10px 18px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); text-decoration: none;"
-    >
-      book a 30-min call →
+  <div class="flex flex-col sm:flex-row sm:items-center gap-x-5 gap-y-2 mt-8">
+    <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+      book a 30-min call <span class="arrow" aria-hidden="true">→</span>
     </a>
-    <a href="/services" class="link">see what each includes</a>
+    <div class="flex items-center gap-x-5">
+      <a href="/services" class="link-action">see what each includes</a>
+      <a href="/demos" class="link-action">see the demos</a>
+    </div>
   </div>
 </section>
 
@@ -206,7 +205,7 @@
     <span class="status-dot"></span>get in touch
   </div>
 
-  <h2 class="font-serif" style="font-size: clamp(28px, 4.5vw, 40px); line-height: 1.12; font-weight: 500; max-width: 20ch; margin: 0 0 4px;">
+  <h2 class="font-serif" style="font-size: clamp(28px, 4.5vw, 40px); line-height: 1.12; font-weight: 500; max-width: 20ch; margin: 0 0 4px; text-wrap: balance;">
     Have something that needs to <span class="marker">actually ship</span>?
   </h2>
 
@@ -214,27 +213,31 @@
     a SaaS idea, an integration mess, or a site that should feel alive
   </div>
 
-  <p style="font-size: 15px; line-height: 1.7; max-width: 520px; margin-bottom: 26px;">
-    Tell me what you're building and where it hurts. I'll reply with an honest take —
-    even if the honest take is that you don't need me for it.
+  <p style="font-size: 16px; line-height: 1.7; max-width: 60ch; margin-bottom: 28px; text-wrap: pretty;">
+    Tell me what you're building and where it hurts. I'll reply with an honest take, even if the
+    honest take is that you don't need me for it.
   </p>
 
-  <div class="flex items-center gap-5 flex-wrap">
-    <a
-      href={calendlyUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="font-mono"
-      style="font-size: 13px; padding: 12px 22px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); text-decoration: none;"
-    >
-      book a 30-min call →
+  <div class="flex flex-col sm:flex-row sm:items-center gap-x-5 gap-y-2">
+    <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+      book a 30-min call <span class="arrow" aria-hidden="true">→</span>
     </a>
-    <a href="mailto:{config.contact.email}" class="link font-mono" style="font-size: 13px;">email me</a>
-    <a href={config.contact.linkedinUrl} target="_blank" rel="noopener noreferrer" class="link font-mono" style="font-size: 13px;">linkedin</a>
-    <a href={config.github.profileUrl} target="_blank" rel="noopener noreferrer" class="link font-mono" style="font-size: 13px;">github</a>
+    <div class="flex flex-wrap items-center gap-x-5">
+      <a href="mailto:{config.contact.email}" class="link-action">email me</a>
+      <a href={config.contact.linkedinUrl} target="_blank" rel="noopener noreferrer" class="link-action">linkedin</a>
+      <a href={config.github.profileUrl} target="_blank" rel="noopener noreferrer" class="link-action">github</a>
+    </div>
   </div>
 
   <div class="font-mono mt-5" style="font-size: 11px; color: var(--muted);">
     {config.contact.email} · islamabad (gmt+5) · usually replies within a day
   </div>
 </section>
+<style>
+  /* Two columns only from md up; on phones the hidden note card must not reserve a column. */
+  @media (min-width: 768px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 240px;
+    }
+  }
+</style>

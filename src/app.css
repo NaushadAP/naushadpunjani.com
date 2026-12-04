@@ -8,12 +8,16 @@
   --bg: #f7f4ec;
   --bg-card: #fffbf2;
   --ink: #1f1c17;
-  --muted: #7a7268;
+  /* Darkened from #7a7268 so small muted text passes WCAG AA (about 5.3:1 on --bg). */
+  --muted: #6b6359;
   --line: #d9d3c2;
   --accent: #c2410c;
   --accent-soft: #fde7d3;
   --noise-blend: multiply;
   --noise-opacity: 0.5;
+  /* Layered card shadows: a tight contact shadow plus a soft wide one. */
+  --shadow-raised: 0 1px 2px rgba(31, 28, 23, 0.06), 0 4px 14px rgba(31, 28, 23, 0.05);
+  --shadow-hover: 0 2px 4px rgba(31, 28, 23, 0.07), 0 12px 28px rgba(31, 28, 23, 0.09);
 }
 
 :root[data-theme='dark'] {
@@ -26,6 +30,8 @@
   --accent-soft: #3a2618;
   --noise-blend: screen;
   --noise-opacity: 0.25;
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
@@ -53,6 +59,27 @@
     opacity: var(--noise-opacity);
     mix-blend-mode: var(--noise-blend);
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+
+  /* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11). */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Reduced motion: keep state changes, drop movement. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   /* Make sure interactive content sits above the noise */
@@ -111,6 +138,125 @@
     transform: translateY(-1px);
   }
 
+  /* Raised card for offers and demos: hairline border, layered shadow, lift on hover. */
+  .card-raised {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-raised);
+    transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
+  }
+  .card-raised:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-raised:hover {
+      transform: none;
+    }
+  }
+
+  /* Price: the number is the first thing the eye finds on an offer card. */
+  .price {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .price-from {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* Buttons: 44px touch target, physical press. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    transition: background-color 0.15s ease-out, color 0.15s ease-out, transform 0.1s ease-out, box-shadow 0.15s ease-out;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: var(--shadow-raised);
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+    box-shadow: var(--shadow-hover);
+  }
+  .btn-secondary {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .btn-secondary:hover {
+    background: color-mix(in srgb, var(--accent-soft) 80%, var(--accent));
+  }
+  .btn .arrow {
+    transition: transform 0.15s ease-out;
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active,
+    .btn:hover .arrow {
+      transform: none;
+    }
+  }
+
+  /* Text links in action rows: 44px tall hit area, hairline underline like .link. */
+  .link-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s ease-out;
+  }
+  .link-action:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* Section heading used across service, demo and case study pages. */
+  .section-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  /* Hairline divider between page sections. */
+  .divider {
+    height: 1px;
+    background: var(--line);
+  }
+
   /* Tag chip */
   .tag {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -138,6 +284,9 @@
 
   /* Nav link */
   .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--muted);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 13px;
@@ -154,8 +303,8 @@
     background: transparent;
     border: 0.5px solid var(--line);
     color: var(--ink);
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     border-radius: 6px;
     display: inline-flex;
     align-items: center;

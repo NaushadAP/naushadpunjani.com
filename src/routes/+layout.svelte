@@ -7,6 +7,7 @@
   const nav = [
     { href: '/', label: 'home' },
     { href: '/services', label: 'services' },
+    { href: '/demos', label: 'demos' },
     { href: '/work', label: 'work' },
     { href: '/writing', label: 'writing' },
     { href: '/about', label: 'about' }
@@ -31,16 +32,17 @@
 
 <div class="min-h-screen flex flex-col">
   <header style="border-bottom: 0.5px solid var(--line);">
-    <div class="container-prose flex items-center justify-between py-5">
-      <a href="/" class="font-serif" style="font-size: 18px; color: var(--ink); text-decoration: none; font-weight: 500;">
+    <div class="container-prose flex flex-wrap items-center justify-between gap-x-6 py-2">
+      <a href="/" class="font-serif" style="font-size: 18px; color: var(--ink); text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center;">
         naushad <span style="color: var(--accent);">.</span> punjani
       </a>
-      <nav class="flex items-center gap-6">
+      <nav class="flex flex-wrap items-center gap-x-4 sm:gap-x-6" aria-label="Main">
         {#each nav as item}
           <a
             href={item.href}
             class="nav-link"
             class:active={currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))}
+            aria-current={currentPath === item.href ? 'page' : undefined}
           >
             {item.label}
           </a>

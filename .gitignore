@@ -12,3 +12,6 @@ node_modules
 
 # Claude Code local machine settings
 .claude/settings.local.json
+# Playwright screenshots (regenerate with npm run screenshots)
+/docs/screenshots
+/test-results
