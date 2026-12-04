@@ -1,6 +1,6 @@
 // @ts-nocheck: build-time Node code; the repo has no @types/node and this file needs no new dependency.
 // Prerendered at build time, so the screenshot check runs against the repo's static/ folder.
-// Drop static/demos/<slug>-desktop.png (or .webp) in and rebuild; no code change needed.
+// Drop static/demos/<slug>-desktop.webp (or .png), optionally <slug>-mobile.webp, and rebuild.
 import { existsSync, openSync, readSync, closeSync } from 'node:fs';
 import { join } from 'node:path';
 import { demos } from '$lib/demos.js';
@@ -40,19 +40,23 @@ function imageSize(file) {
   return null;
 }
 
+function findImage(slug, variant) {
+  for (const ext of ['webp', 'png']) {
+    const src = `/demos/${slug}-${variant}.${ext}`;
+    const file = join('static', src);
+    if (!existsSync(file)) continue;
+    const size = imageSize(file);
+    if (size) return { src, ...size };
+  }
+  return null;
+}
+
+// desktop is required to show an image; mobile (<slug>-mobile.*) is an optional phone crop.
 export function load() {
   const shots = {};
   for (const d of demos) {
-    for (const ext of ['webp', 'png']) {
-      const src = `/demos/${d.slug}-desktop.${ext}`;
-      const file = join('static', src);
-      if (!existsSync(file)) continue;
-      const size = imageSize(file);
-      if (size) {
-        shots[d.slug] = { src, ...size };
-        break;
-      }
-    }
+    const desktop = findImage(d.slug, 'desktop');
+    if (desktop) shots[d.slug] = { desktop, mobile: findImage(d.slug, 'mobile') };
   }
   return { shots };
 }

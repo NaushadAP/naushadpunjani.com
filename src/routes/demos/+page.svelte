@@ -39,23 +39,40 @@
     {#each demos as d}
       <li id={d.slug} style="scroll-margin-top: 24px;">
         <article class="card-raised overflow-hidden" aria-labelledby="{d.slug}-title">
-          <figure class="shot shot-{d.hue}">
-            {#if shots[d.slug]}
-              <img
-                src={shots[d.slug].src}
-                alt="Screenshot of the {d.name} demo"
-                width={shots[d.slug].width}
-                height={shots[d.slug].height}
-                loading="lazy"
-                decoding="async"
-              />
-            {:else}
+          {#if shots[d.slug]}
+            {@const shot = shots[d.slug]}
+            <figure
+              class="shot has-img"
+              style="--ar-d: {shot.desktop.width} / {shot.desktop.height}; --ar-m: {(shot.mobile ?? shot.desktop).width} / {(shot.mobile ?? shot.desktop).height};"
+            >
+              <picture>
+                {#if shot.mobile}
+                  <source
+                    media="(max-width: 639px)"
+                    srcset={shot.mobile.src}
+                    width={shot.mobile.width}
+                    height={shot.mobile.height}
+                  />
+                {/if}
+                <img
+                  src={shot.desktop.src}
+                  alt="Screenshot of the {d.name} demo"
+                  width={shot.desktop.width}
+                  height={shot.desktop.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </figure>
+          {:else}
+            <figure class="shot shot-{d.hue}">
               <div aria-hidden="true">
                 <DemoMockup kind={d.mockup} title={d.slug} />
               </div>
+              <span class="illus-chip" aria-hidden="true">Illustration</span>
               <figcaption class="sr-only">{d.mockupAlt}</figcaption>
-            {/if}
-          </figure>
+            </figure>
+          {/if}
 
           <div class="p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
@@ -132,6 +149,35 @@
     .shot {
       aspect-ratio: 2 / 1;
     }
+  }
+  /* Real screenshots: the frame takes the crop's own ratio (phone crop below 640px). */
+  .shot.has-img {
+    aspect-ratio: var(--ar-m);
+  }
+  @media (min-width: 640px) {
+    .shot.has-img {
+      aspect-ratio: var(--ar-d);
+    }
+  }
+  .shot picture {
+    display: block;
+    height: 100%;
+  }
+  .illus-chip {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    box-shadow: var(--shadow-raised);
   }
   .shot img {
     display: block;

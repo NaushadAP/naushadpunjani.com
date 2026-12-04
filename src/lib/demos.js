@@ -1,7 +1,8 @@
 // Demo projects shown on /demos. Edit copy and status here; the page reads only this file.
 //
-// Screenshots: save a desktop capture as static/demos/<slug>-desktop.png (or .webp, under
-// about 250 KB) and rebuild. The page is
+// Screenshots: save a desktop crop as static/demos/<slug>-desktop.webp (or .png, under about
+// 250 KB, no taller than 16:9) and optionally a phone crop as <slug>-mobile.webp, then rebuild.
+// Crop on a clean section boundary; the frame takes the crop's own aspect ratio. The page is
 // prerendered and picks the file up automatically (src/routes/demos/+page.server.js). Without a
 // file, the card shows a designed mockup (src/lib/components/DemoMockup.svelte, keyed by `mockup`).
 //
@@ -62,7 +63,7 @@ export const demos = [
     ],
     tech: ['Next.js', 'SEO', 'Accessibility'],
     status: 'Built and tested',
-    statusDetail: '17 automated tests, 0 accessibility violations',
+    statusDetail: '18 automated tests, 0 accessibility violations',
     hue: 'c'
   },
   {
@@ -79,8 +80,8 @@ export const demos = [
       'Includes an MT4 to MT5 conversion example.'
     ],
     tech: ['Pine Script', 'MQL5', 'MT4 to MT5'],
-    status: 'Built and tested',
-    statusDetail: '11 automated tests',
+    status: 'Built',
+    statusDetail: 'logic verified by 11 automated tests',
     note: 'Charts and alerts only. No trade execution, and not investment advice.',
     hue: 'd'
   }

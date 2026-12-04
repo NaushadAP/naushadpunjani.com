@@ -43,8 +43,14 @@ async function main() {
   let base = process.env.BASE_URL;
   if (!base) {
     base = `http://localhost:${PORT}`;
-    server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
-      stdio: 'ignore'
+    // Run vite directly in its own process group so the whole tree is stopped at the end
+    // (killing an npx wrapper can leave vite running and holding the port).
+    server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], {
+      stdio: ['ignore', 'ignore', 'inherit'],
+      detached: true
+    });
+    server.on('exit', (code) => {
+      if (code) console.error(`vite preview exited with code ${code}`);
     });
     await waitFor(base);
   }
@@ -88,11 +94,25 @@ async function main() {
         await page.screenshot({ path: file, fullPage: true });
         written.push(file);
       }
+      if (vp.width < 800) {
+        // Phone menu open, viewport only.
+        await page.goto(base + '/', { waitUntil: 'networkidle' });
+        await page.getByRole('button', { name: 'Open menu' }).click();
+        const file = `${OUT_DIR}/menu-open-${vp.width}${THEME === 'dark' ? '-dark' : ''}.png`;
+        await page.screenshot({ path: file });
+        written.push(file);
+      }
       await context.close();
     }
   } finally {
     await browser.close();
-    if (server) server.kill();
+    if (server) {
+      try {
+        process.kill(-server.pid);
+      } catch {
+        // already stopped
+      }
+    }
   }
   console.log(written.join('\n'));
 }
