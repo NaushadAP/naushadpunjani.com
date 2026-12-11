@@ -84,10 +84,10 @@
 
   /* While the cookie banner is showing, leave room so it never covers focused content (WCAG 2.4.11). */
   html.consent-open {
-    scroll-padding-bottom: 150px;
+    scroll-padding-bottom: 170px;
   }
   html.consent-open body {
-    padding-bottom: 150px;
+    padding-bottom: 170px;
   }
 
   /* Make sure interactive content sits above the noise */

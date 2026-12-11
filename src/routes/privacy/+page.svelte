@@ -41,9 +41,9 @@
         <a class="link break-words" href="https://privacy.microsoft.com/privacystatement">https://privacy.microsoft.com/privacystatement</a>
         <span class="mt-3 block">I use Clarity only with your consent (GDPR Article 6(1)(a)). You can withdraw it at any time with the Cookie settings link in the footer; withdrawing does not affect use before you withdrew.</span>
         <span class="mt-3 block">Your choice is saved in your browser's local storage so the banner does not show on every page.</span>
-        <span class="mt-3 block">If you withdraw, Clarity stops and its cookies on this site are removed. Cookies Microsoft has already set on its own domains (such as clarity.ms and bing.com) stay until they expire; you can clear them in your browser settings.</span>
+        <span class="mt-3 block">If you withdraw, Clarity stops recording and its cookies on this site are removed. Data it had already collected may still be sent to Microsoft in the few seconds after you withdraw. Cookies Microsoft has already set on its own domains (such as clarity.ms and bing.com) stay until they expire; you can clear them in your browser settings.</span>
         <span class="mt-3 block">Microsoft may process Clarity data in the United States and other countries.</span>
-        <span class="mt-3 block">Microsoft keeps most Clarity session recordings for 30 days, and a small sample plus heatmap data for up to 13 months, then deletes them.</span>
+        <span class="mt-3 block">Microsoft keeps Clarity data for a limited time and then deletes it; see Microsoft's <a class="link" href="https://learn.microsoft.com/en-gb/clarity/data-retention">Clarity data retention page</a>.</span>
       </li>
       <li>
         <strong class="text-[color:var(--ink)]">What you send me.</strong>
