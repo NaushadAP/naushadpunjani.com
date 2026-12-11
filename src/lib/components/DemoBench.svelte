@@ -20,7 +20,9 @@
   let bench;
   let row;
 
-  onMount(async () => {
+  // onMount ignores a cleanup returned from an async callback, so run the async setup here and
+  // hand onMount a synchronous cleanup that waits for it.
+  async function init() {
     // Start the strip centered: middle card in the middle of the viewport.
     row.scrollLeft = (row.scrollWidth - row.clientWidth) / 2;
 
@@ -70,6 +72,11 @@
     });
 
     return () => ScrollTrigger.getAll().forEach((st) => st.kill());
+  }
+
+  onMount(() => {
+    const ready = init();
+    return () => ready.then((cleanup) => cleanup?.());
   });
 </script>
 
@@ -90,7 +97,8 @@
   </div>
 
   <div class="bench-strip">
-    <div class="bench-row" bind:this={row}>
+    <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
+    <div class="bench-row" bind:this={row} role="region" aria-label="Demo builds, scrollable" tabindex="0">
       {#each demos as d, i}
         <a
           class="bench-card"
@@ -132,6 +140,9 @@
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
+  }
+  .bench-row:focus-visible {
+    outline-offset: -4px;
   }
   .bench-row::-webkit-scrollbar {
     display: none;

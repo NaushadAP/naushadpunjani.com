@@ -24,7 +24,7 @@
   --bg: #14110d;
   --bg-card: #1c1813;
   --ink: #f1ebe0;
-  --muted: #8a8174;
+  --muted: #9c9385;
   --line: #2d2820;
   --accent: #ea8a3e;
   --accent-soft: #3a2618;
@@ -82,6 +82,14 @@
     }
   }
 
+  /* While the cookie banner is showing, leave room so it never covers focused content (WCAG 2.4.11). */
+  html.consent-open {
+    scroll-padding-bottom: 150px;
+  }
+  html.consent-open body {
+    padding-bottom: 150px;
+  }
+
   /* Make sure interactive content sits above the noise */
   body > div {
     position: relative;
@@ -117,6 +125,22 @@
   }
   .link:hover {
     border-color: var(--accent);
+  }
+
+  /* Footer links: 24px minimum target (WCAG 2.5.8) with the same hairline underline as .link. */
+  .footer-link {
+    display: inline-flex;
+    align-items: flex-start;
+    min-height: 24px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s ease;
+  }
+  .footer-link:hover {
+    text-decoration-color: var(--accent);
   }
 
   /* Highlighter effect on key phrases */

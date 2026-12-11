@@ -4,14 +4,29 @@
   import { config } from '$lib/config.js';
   import { theme } from '$lib/theme.js';
   import { afterNavigate } from '$app/navigation';
+  import { tick } from 'svelte';
   import { openConsent } from '$lib/clarity.js';
   import ConsentBanner from '$lib/components/ConsentBanner.svelte';
 
   // Phone menu: one row on small screens, links in a panel below the header.
   let menuOpen = false;
+  let menuButton;
+  let menuNav;
   afterNavigate(() => (menuOpen = false));
+  // Focus management: opening moves focus to the first link, Escape or the toggle closes and
+  // returns focus to the toggle button.
+  async function toggleMenu() {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      await tick();
+      menuNav?.querySelector('a')?.focus();
+    }
+  }
   function onKey(e) {
-    if (e.key === 'Escape' && menuOpen) menuOpen = false;
+    if (e.key === 'Escape' && menuOpen) {
+      menuOpen = false;
+      menuButton?.focus();
+    }
   }
 
   const nav = [
@@ -42,6 +57,8 @@
 
 <svelte:window on:keydown={onKey} />
 
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<ConsentBanner />
 <div class="min-h-screen flex flex-col">
   <header style="border-bottom: 0.5px solid var(--line);">
     <div class="container-prose flex items-center justify-between gap-x-6 py-2">
@@ -86,7 +103,8 @@
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          on:click={() => (menuOpen = !menuOpen)}
+          bind:this={menuButton}
+          on:click={toggleMenu}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             {#if menuOpen}
@@ -100,7 +118,7 @@
     </div>
 
     {#if menuOpen}
-      <nav id="mobile-nav" class="md:hidden container-prose pb-3" aria-label="Main">
+      <nav id="mobile-nav" bind:this={menuNav} class="md:hidden container-prose pb-3" aria-label="Main">
         <ul class="mobile-nav-list">
           {#each nav as item}
             <li>
@@ -119,7 +137,7 @@
     {/if}
   </header>
 
-  <main class="flex-1">
+  <main id="main-content" tabindex="-1" class="flex-1">
     <slot />
   </main>
 
@@ -127,20 +145,40 @@
     <div class="container-prose flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-6 font-mono" style="font-size: 12px; color: var(--muted);">
       <span>© 2026 Naushad Punjani · made by hand in islamabad<br />this site uses Vercel Analytics and Microsoft Clarity to understand usage.</span>
       <div class="flex flex-wrap gap-x-4 gap-y-2">
-        <a href="/terms" class="link">terms</a>
-        <a href="/privacy" class="link">privacy</a>
-        <a href="/accessibility" class="link">accessibility</a>
-        <a href={config.github.profileUrl} class="link">github</a>
-        <a href={config.contact.linkedinUrl} class="link">linkedin</a>
-        <a href={config.devto.profileUrl} class="link">dev.to</a>
-        <a href="mailto:{config.contact.email}" class="link">email</a>
-        <button type="button" class="link" style="background: none; border: 0; padding: 0; font: inherit; cursor: pointer;" on:click={openConsent}>cookie settings</button>
+        <a href="/terms" class="footer-link">terms</a>
+        <a href="/privacy" class="footer-link">privacy</a>
+        <a href="/accessibility" class="footer-link">accessibility</a>
+        <a href={config.github.profileUrl} class="footer-link">github</a>
+        <a href={config.contact.linkedinUrl} class="footer-link">linkedin</a>
+        <a href={config.devto.profileUrl} class="footer-link">dev.to</a>
+        <a href="mailto:{config.contact.email}" class="footer-link">email</a>
+        <button type="button" class="footer-link" style="background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-align: left;" on:click={openConsent}>cookie settings</button>
       </div>
     </div>
   </footer>
 </div>
-<ConsentBanner />
 <style>
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    color: var(--ink);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13px;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+  main:focus {
+    outline: none;
+  }
   .mobile-nav-list {
     list-style: none;
     margin: 0;

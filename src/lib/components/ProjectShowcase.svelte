@@ -252,7 +252,7 @@
     --grid-tint: rgba(185, 172, 142, 0.4);
     --shadow-color: rgba(20, 17, 13, 0.16);
     --blue: #2c5c8f;
-    --amber: #b07d1f;
+    --amber: #946510; /* darkened from #b07d1f for 4.5:1 text contrast */
     --green: #3f6d42;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
     --serif: 'Fraunces', Georgia, serif;
@@ -323,7 +323,7 @@
   .annot{font-family:var(--hand);color:var(--red);font-size:19px;line-height:1.15;transform:rotate(-1.4deg);padding-left:20px;position:relative;margin-top:2px}
   .annot::before{content:"↳";position:absolute;left:2px;top:1px;font-family:var(--mono);font-size:13px}
   .plate-foot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--grid-strong);display:flex;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
-  .plate-foot a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--red);padding-bottom:1px;transition:color .2s}
+  .plate-foot a{display:inline-flex;align-items:flex-start;min-height:24px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .2s}
   .plate-foot a:hover{color:var(--red)}
   .plate-foot a .arw{color:var(--red)}
   .endnote{max-width:1120px;margin:44px auto 0;font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.04em;text-align:center;border-top:1px dashed var(--grid-strong);padding-top:18px}

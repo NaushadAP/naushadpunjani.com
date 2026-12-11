@@ -78,8 +78,8 @@
         </div>
         {#if project.href || project.demo}
           <div class="mt-4 flex gap-4 text-sm">
-            {#if project.href}<a href={project.href} class="link">GitHub</a>{/if}
-            {#if project.demo}<a href={project.demo} class="link">Live demo</a>{/if}
+            {#if project.href}<a href={project.href} class="footer-link">GitHub</a>{/if}
+            {#if project.demo}<a href={project.demo} class="footer-link">Live demo</a>{/if}
           </div>
         {/if}
       </article>

@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from 'svelte';
+  import { onMount, onDestroy } from 'svelte';
   import { dev } from '$app/environment';
   import { getConsent, setConsent, sendConsent, consentOpen } from '$lib/clarity.js';
 
@@ -23,6 +23,10 @@
       requestAnimationFrame(() => requestAnimationFrame(() => (shown = true)));
     }
   });
+
+  // Tell the page the banner is up so it can reserve room at the bottom (see app.css).
+  $: if (typeof document !== 'undefined') document.documentElement.classList.toggle('consent-open', visible);
+  onDestroy(() => typeof document !== 'undefined' && document.documentElement.classList.remove('consent-open'));
 
   function choose(c) {
     setConsent(c);
