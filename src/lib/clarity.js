@@ -1,7 +1,9 @@
 // Microsoft Clarity (heatmaps + session recordings) via the official @microsoft/clarity package.
 // Browser + production only: callers must guard with onMount and !dev. The package is imported
 // dynamically so it never loads during SSR or the build.
-// Until a visitor chooses, Clarity's own default consent mode applies (we grant nothing).
+// Consent first: Clarity is imported and initialised ONLY after the visitor grants consent (Accept,
+// or 'granted' remembered from an earlier visit). With no choice or 'denied' nothing loads and no
+// cookies are set. Revoking after a grant calls consentV2 denied, which makes Clarity stop and clear its cookies.
 export const CLARITY_ID = 'zrb84mq86g';
 export const CONSENT_KEY = 'np-consent';
 
@@ -27,9 +29,6 @@ function getClarity() {
   return clarityPromise;
 }
 
-export function loadClarity() {
-  return getClarity();
-}
 
 export function getConsent() {
   try {
@@ -40,12 +39,17 @@ export function getConsent() {
   }
 }
 
+// Apply a choice. Only 'granted' ever loads Clarity; 'denied' just tells an already loaded
+// instance to stop and clear cookies (if it never loaded there is nothing to do).
 export async function sendConsent(choice) {
-  const Clarity = await getClarity();
-  Clarity?.consentV2({
-    ad_Storage: 'denied',
-    analytics_Storage: choice === 'granted' ? 'granted' : 'denied'
-  });
+  if (choice === 'granted') {
+    const Clarity = await getClarity();
+    Clarity?.consentV2({ ad_Storage: 'denied', analytics_Storage: 'granted' });
+  } else if (clarityPromise) {
+    const Clarity = await clarityPromise;
+    Clarity?.consentV2({ ad_Storage: 'denied', analytics_Storage: 'denied' });
+    Clarity?.consent(false);
+  }
 }
 
 export function setConsent(choice) {

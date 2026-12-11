@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { dev } from '$app/environment';
-  import { loadClarity, getConsent, setConsent, sendConsent, consentOpen } from '$lib/clarity.js';
+  import { getConsent, setConsent, sendConsent, consentOpen } from '$lib/clarity.js';
 
   let visible = false;
   let shown = false;
@@ -15,10 +15,9 @@
 
   onMount(() => {
     if (dev) return; // no Clarity and no banner in dev
-    loadClarity();
     const saved = getConsent();
     if (saved) {
-      sendConsent(saved); // re-apply the remembered choice on every page load
+      if (saved === 'granted') sendConsent(saved); // only a remembered grant loads Clarity
     } else {
       visible = true;
       requestAnimationFrame(() => requestAnimationFrame(() => (shown = true)));
@@ -80,6 +79,7 @@
   .consent-btn {
     min-height: 44px;
     padding: 0 16px;
+    white-space: nowrap;
     border-radius: 8px;
     border: 1px solid var(--accent);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -114,13 +114,21 @@
       align-items: center;
       padding: 10px 12px;
     }
+    .consent-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 12px;
+    }
     .consent-actions {
+      flex: 0 0 auto;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
     .consent-btn {
       min-height: 44px;
       padding: 0 12px;
+      white-space: nowrap;
+      width: 100%;
     }
   }
   @media (prefers-reduced-motion: reduce) {
