@@ -14,7 +14,10 @@ const PAGES = [
   { name: 'home', path: '/' },
   { name: 'services', path: '/services' },
   { name: 'demos', path: '/demos' },
-  { name: 'mission-control', path: '/work/mission-control' }
+  { name: 'mission-control', path: '/work/mission-control' },
+  { name: 'terms', path: '/terms' },
+  { name: 'privacy', path: '/privacy' },
+  { name: 'accessibility', path: '/accessibility' }
 ];
 const WIDTHS = [
   { width: 1440, height: 900 },
@@ -69,6 +72,7 @@ async function main() {
       await context.addInitScript((t) => {
         try {
           localStorage.setItem('np-theme', t);
+          localStorage.setItem('np-consent', 'denied'); // keep the banner out of full-page shots
         } catch {
           // ignore
         }

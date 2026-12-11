@@ -125,8 +125,11 @@
 
   <footer style="border-top: 0.5px solid var(--line); margin-top: 4rem;">
     <div class="container-prose flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-6 font-mono" style="font-size: 12px; color: var(--muted);">
-      <span>made by hand in islamabad · {new Date().getFullYear()}<br />this site uses Vercel Analytics and Microsoft Clarity to understand usage.</span>
-      <div class="flex gap-4">
+      <span>© 2026 Naushad Punjani · made by hand in islamabad<br />this site uses Vercel Analytics and Microsoft Clarity to understand usage.</span>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+        <a href="/terms" class="link">terms</a>
+        <a href="/privacy" class="link">privacy</a>
+        <a href="/accessibility" class="link">accessibility</a>
         <a href={config.github.profileUrl} class="link">github</a>
         <a href={config.contact.linkedinUrl} class="link">linkedin</a>
         <a href={config.devto.profileUrl} class="link">dev.to</a>
