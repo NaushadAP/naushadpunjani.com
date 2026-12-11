@@ -1,7 +1,7 @@
 <script>
   import Seo from '$lib/Seo.svelte';
   import DemoMockup from '$lib/components/DemoMockup.svelte';
-  import { demos } from '$lib/demos.js';
+  import { demos, groups } from '$lib/demos.js';
   import { bookingUrl } from '$lib/services.js';
 
   export let data;
@@ -10,13 +10,13 @@
 
 <Seo
   title="Demos | Naushad Punjani, Solution Architect"
-  description="Working demos behind each fixed-price offer: Gmail AI triage with Apps Script and Gemini, a clinic website with an AI chat assistant, a real-estate landing page, and TradingView and MT5 indicators."
+  description="Working demos: Gmail AI triage, a clinic website with an AI chat assistant, TradingView and MT5 indicators, a real-estate landing page, an agency client portal, a lightweight CRM, a live call-queue wall-board and an offline Android habit tracker."
   path="/demos"
 />
 
 <section class="container-prose pt-16 pb-8">
   <div class="label-mono mb-4">
-    <span class="status-dot"></span>demos · one per offer
+    <span class="status-dot"></span>demos · working builds
   </div>
 
   <h1 class="font-serif" style="font-size: clamp(32px, 5vw, 42px); line-height: 1.08; margin: 0 0 6px; font-weight: 500; text-wrap: balance;">
@@ -24,19 +24,21 @@
   </h1>
 
   <div class="font-hand" style="color: var(--accent); font-size: 20px; margin: 6px 0 22px; transform: rotate(-1.5deg); display: inline-block;">
-    each demo proves one fixed-price offer
+    real builds, fictional clients
   </div>
 
   <p style="font-size: 16px; line-height: 1.7; max-width: 60ch; text-wrap: pretty;">
-    Each demo below is a working build of one of my <a href="/services" class="link">fixed-price offers</a>.
-    The businesses in the clinic and real-estate demos are fictional. Book a call and I will walk you
+    Most demos below are working builds of one of my <a href="/services" class="link">fixed-price offers</a>.
+    Every business and person in them is fictional. Book a call and I will walk you
     through any of them live, then talk about your version.
   </p>
 </section>
 
 <section class="container-prose pb-12" aria-label="Demo projects">
-  <ul class="grid gap-6" style="list-style: none; margin: 0; padding: 0;">
-    {#each demos as d}
+  {#each groups as g, gi}
+  <h2 id="group-{g.id}" class="group-title" class:first={gi === 0}>{g.title}</h2>
+  <ul class="grid gap-6" aria-labelledby="group-{g.id}" style="list-style: none; margin: 0; padding: 0;">
+    {#each demos.filter((x) => x.group === g.id) as d}
       <li id={d.slug} style="scroll-margin-top: 24px;">
         <article class="card-raised overflow-hidden" aria-labelledby="{d.slug}-title">
           {#if shots[d.slug]}
@@ -76,15 +78,19 @@
 
           <div class="p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
-              <a href="/services#{d.offer}" class="label-mono offer-link">
-                proves: {d.offerLabel}
-              </a>
-              <span class="status" class:status-done={d.status !== 'In progress'}>
+              {#if d.offer}
+                <a href="/services#{d.offer}" class="label-mono offer-link">
+                  proves: {d.offerLabel}
+                </a>
+              {:else}
+                <span class="label-mono offer-link kind">{d.kindLabel}</span>
+              {/if}
+              <span class="status" class:status-done={d.status !== 'In progress' && !d.pending}>
                 <span class="status-mark" aria-hidden="true"></span>{d.status}
               </span>
             </div>
 
-            <h2 id="{d.slug}-title" class="section-title">{d.name}</h2>
+            <h3 id="{d.slug}-title" class="section-title">{d.name}</h3>
             {#if d.statusDetail}
               <p class="font-mono" style="font-size: 12px; color: var(--muted); margin: 6px 0 0;">{d.statusDetail}</p>
             {/if}
@@ -102,6 +108,12 @@
               {#each d.tech as t}<span class="tag">{t}</span>{/each}
             </div>
 
+            {#if d.links}
+              <p class="mt-3" style="font-size: 14px; margin-bottom: 0;">
+                {#each d.links as l}<a href={l.href} class="link">{l.label}</a>{/each}
+              </p>
+            {/if}
+
             {#if d.note}
               <p class="font-mono" style="font-size: 12px; line-height: 1.5; color: var(--muted); margin: 12px 0 0;">{d.note}</p>
             {/if}
@@ -117,6 +129,7 @@
       </li>
     {/each}
   </ul>
+  {/each}
 </section>
 
 <div class="container-prose">
@@ -214,7 +227,24 @@
     text-decoration: none;
     color: var(--accent);
   }
-  .offer-link:hover {
+  .offer-link.kind {
+    color: var(--muted);
+  }
+  .group-title {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 44px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .group-title.first {
+    margin-top: 0;
+  }
+  .offer-link:not(.kind):hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
