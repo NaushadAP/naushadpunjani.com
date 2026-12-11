@@ -4,6 +4,8 @@
   import { config } from '$lib/config.js';
   import { theme } from '$lib/theme.js';
   import { afterNavigate } from '$app/navigation';
+  import { openConsent } from '$lib/clarity.js';
+  import ConsentBanner from '$lib/components/ConsentBanner.svelte';
 
   // Phone menu: one row on small screens, links in a panel below the header.
   let menuOpen = false;
@@ -123,16 +125,18 @@
 
   <footer style="border-top: 0.5px solid var(--line); margin-top: 4rem;">
     <div class="container-prose flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-6 font-mono" style="font-size: 12px; color: var(--muted);">
-      <span>made by hand in islamabad · {new Date().getFullYear()}</span>
+      <span>made by hand in islamabad · {new Date().getFullYear()}<br />this site uses Vercel Analytics and Microsoft Clarity to understand usage.</span>
       <div class="flex gap-4">
         <a href={config.github.profileUrl} class="link">github</a>
         <a href={config.contact.linkedinUrl} class="link">linkedin</a>
         <a href={config.devto.profileUrl} class="link">dev.to</a>
         <a href="mailto:{config.contact.email}" class="link">email</a>
+        <button type="button" class="link" style="background: none; border: 0; padding: 0; font: inherit; cursor: pointer;" on:click={openConsent}>cookie settings</button>
       </div>
     </div>
   </footer>
 </div>
+<ConsentBanner />
 <style>
   .mobile-nav-list {
     list-style: none;
