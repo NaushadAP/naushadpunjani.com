@@ -1,6 +1,6 @@
 import { config } from '$lib/config.js';
 
-const routes = ['/', '/about', '/services', '/demos', '/projects', '/work', '/work/mission-control', '/work/web-builds', '/writing', '/terms', '/privacy', '/accessibility'];
+const routes = ['/', '/about', '/services', '/demos', '/projects', '/work', '/work/mission-control', '/work/web-builds', '/writing', '/terms', '/privacy', '/apps/grain/privacy', '/accessibility'];
 
 export async function GET() {
   const body = `<?xml version="1.0" encoding="UTF-8"?>

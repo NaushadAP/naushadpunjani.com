@@ -78,6 +78,9 @@
 
     <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">Changes</h2>
     <p>I may update this policy. The date at the top shows the latest version.</p>
+    <p>
+      Looking for the <a class="link" href="/apps/grain/privacy">privacy policy for the Grain Android app</a>?
+    </p>
   </div>
 </section>
 
