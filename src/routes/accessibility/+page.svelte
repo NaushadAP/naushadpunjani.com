@@ -18,10 +18,10 @@
       navigation, magnification or other assistive technology.
     </p>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">Standard</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">Standard</h2>
     <p>The site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">What I have done</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">What I have done</h2>
     <ul class="list-disc pl-5 space-y-2">
       <li>Tested pages with automated checks (axe) and by keyboard only.</li>
       <li>
@@ -34,13 +34,13 @@
       </li>
     </ul>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">Known limits</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">Known limits</h2>
     <p>
       Some demo screenshots are images of software; their key content is described in the text
       around them.
     </p>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">Feedback</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">Feedback</h2>
     <p>
       If anything on the site is hard to use, email
       <a class="link" href="mailto:napunjani@gmail.com">napunjani@gmail.com</a> with the page and

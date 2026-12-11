@@ -27,7 +27,6 @@ const SIZES = [
 ];
 const THEMES = ['light', 'dark'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const NOISE = /(github\.com|_vercel\/insights|Failed to load resource)/;
 
 let failures = 0;
 let checks = 0;
@@ -41,8 +40,28 @@ const fail = (where, msg) => {
   console.log(`  FAIL ${where}: ${msg.slice(0, 260)}`);
 };
 
-async function waitFor(url) {
+async function portFree(port) {
+  const { createServer } = await import('node:net');
+  return new Promise((res) => {
+    const s = createServer();
+    s.once('error', () => res(false));
+    s.once('listening', () => s.close(() => res(true)));
+    s.listen(port);
+  });
+}
+
+function killServer(server) {
+  if (!server) return;
+  try {
+    process.kill(-server.pid);
+  } catch {
+    // already gone (ESRCH): nothing to stop
+  }
+}
+
+async function waitFor(url, server) {
   for (let i = 0; i < 100; i++) {
+    if (server && server.exitCode !== null) throw new Error(`preview server exited early (code ${server.exitCode}); run npm run build first`);
     try {
       if ((await fetch(url)).ok) return;
     } catch {}
@@ -108,6 +127,10 @@ async function keyboardWalk(page, where) {
   const seen = new Set();
   let first = true;
   let bannerStops = 0;
+  const hasBanner = await page.evaluate(() => !!document.querySelector('[aria-label="Cookie consent"]'));
+  const end = () => {
+    if (hasBanner && bannerStops < 2) fail(where, 'consent banner buttons not reached by Tab');
+  };
   for (let i = 0; i < 250; i++) {
     await page.keyboard.press('Tab');
     // wait for smooth scrolling to settle before measuring
@@ -123,13 +146,13 @@ async function keyboardWalk(page, where) {
       requestAnimationFrame(tick);
     }));
     const d = await page.evaluate(describe);
-    if (!d) return; // focus left the page: walked the full cycle
+    if (!d) return end(); // focus left the page: walked the full cycle
     if (first) {
       first = false;
       if (!/skip/i.test(d.name)) fail(where, `first tab stop is not the skip link (${d.name})`);
       if (!d.visibleRing || !d.inView || d.covered) fail(where, `skip link not visible on focus (${d.name})`);
     }
-    if (seen.has(d.key)) return; // wrapped to start: no trap
+    if (seen.has(d.key)) return end(); // wrapped to start: no trap
     seen.add(d.key);
     if (!d.visible) fail(where, `focus on an invisible element ${d.name}`);
     if (!d.visibleRing) fail(where, `no visible focus indicator on ${d.name}`);
@@ -138,7 +161,6 @@ async function keyboardWalk(page, where) {
     if (/No thanks|Accept/.test(d.name)) bannerStops++;
   }
   fail(where, 'keyboard trap suspected: 250 tab stops without leaving or wrapping');
-  if (bannerStops < 2) fail(where, 'consent banner buttons not reached by Tab');
 }
 
 async function bannerReach(page, where) {
@@ -220,11 +242,21 @@ let server;
 let base = process.env.BASE_URL;
 if (!base) {
   base = `http://localhost:${PORT}`;
+  if (!(await portFree(PORT))) {
+    console.error(`Port ${PORT} is already in use (stale preview server?). Stop it and rerun.`);
+    process.exit(2);
+  }
   server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], {
     stdio: ['ignore', 'ignore', 'inherit'],
     detached: true
   });
-  await waitFor(base);
+  try {
+    await waitFor(base, server);
+  } catch (e) {
+    console.error(e.message);
+    killServer(server);
+    process.exit(2);
+  }
 }
 const browser = await chromium.launch();
 try {
@@ -263,7 +295,7 @@ try {
   }
 } finally {
   await browser.close();
-  if (server) process.kill(-server.pid);
+  killServer(server);
 }
 console.log(failures ? `\n${failures} violation(s) in ${checks} checks` : `\n0 violations, ${checks} checks across ${(process.env.ONLY ? process.env.ONLY.split(",") : PAGES).length} pages x 2 sizes x 2 themes`);
 process.exit(failures ? 1 : 0);

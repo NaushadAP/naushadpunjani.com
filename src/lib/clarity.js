@@ -8,6 +8,7 @@ export const CLARITY_ID = 'zrb84mq86g';
 export const CONSENT_KEY = 'np-consent';
 
 import { writable } from 'svelte/store';
+import { dev } from '$app/environment';
 
 // Set true to (re)open the consent banner from anywhere, e.g. a footer "Cookie settings" link.
 export const consentOpen = writable(false);
@@ -42,6 +43,7 @@ export function getConsent() {
 // Apply a choice. Only 'granted' ever loads Clarity; 'denied' just tells an already loaded
 // instance to stop and clear cookies (if it never loaded there is nothing to do).
 export async function sendConsent(choice) {
+  if (dev) return; // never load Clarity in dev, even via Cookie settings
   if (choice === 'granted') {
     const Clarity = await getClarity();
     Clarity?.consentV2({ ad_Storage: 'denied', analytics_Storage: 'granted' });

@@ -143,7 +143,7 @@
 
   <footer style="border-top: 0.5px solid var(--line); margin-top: 4rem;">
     <div class="container-prose flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-6 font-mono" style="font-size: 12px; color: var(--muted);">
-      <span>© 2026 Naushad Punjani · made by hand in islamabad<br />this site uses Vercel Analytics and Microsoft Clarity to understand usage.</span>
+      <span>© {new Date().getFullYear()} Naushad Punjani · <span style="white-space: nowrap;">made by hand in islamabad</span><br />Vercel Analytics (no cookies); Microsoft Clarity only if you accept.</span>
       <div class="flex flex-wrap gap-x-4 gap-y-2">
         <a href="/terms" class="footer-link">terms</a>
         <a href="/privacy" class="footer-link">privacy</a>

@@ -20,7 +20,7 @@
       <a class="link" href="mailto:napunjani@gmail.com">napunjani@gmail.com</a>.
     </p>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">What I collect</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">What I collect</h2>
     <ul class="list-disc pl-5 space-y-3">
       <li>
         <strong class="text-[color:var(--ink)]">Usage analytics (Vercel Web Analytics).</strong>
@@ -39,6 +39,11 @@
         link in the footer. For more about how Microsoft collects and uses data, see the Microsoft
         Privacy Statement:
         <a class="link break-words" href="https://privacy.microsoft.com/privacystatement">https://privacy.microsoft.com/privacystatement</a>
+        <span class="mt-3 block">I use Clarity only with your consent (GDPR Article 6(1)(a)). You can withdraw it at any time with the Cookie settings link in the footer; withdrawing does not affect use before you withdrew.</span>
+        <span class="mt-3 block">Your choice is saved in your browser's local storage so the banner does not show on every page.</span>
+        <span class="mt-3 block">If you withdraw, Clarity stops and its cookies on this site are removed. Cookies Microsoft has already set on its own domains (such as clarity.ms and bing.com) stay until they expire; you can clear them in your browser settings.</span>
+        <span class="mt-3 block">Microsoft may process Clarity data in the United States and other countries.</span>
+        <span class="mt-3 block">Microsoft keeps most Clarity session recordings for 30 days, and a small sample plus heatmap data for up to 13 months, then deletes them.</span>
       </li>
       <li>
         <strong class="text-[color:var(--ink)]">What you send me.</strong>
@@ -47,20 +52,20 @@
       </li>
     </ul>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">Why I use it</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">Why I use it</h2>
     <p>
       To understand which pages are useful, fix problems, improve the site, and reply to you. I do
       not sell your data and I do not use it for advertising.
     </p>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">How long I keep it</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">How long I keep it</h2>
     <p>
       Analytics data is kept by Vercel and Microsoft under their retention settings (Clarity keeps
       recordings for a limited period). Emails and booking details are kept as long as needed to
       deal with your enquiry or project.
     </p>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">Your rights</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">Your rights</h2>
     <p>
       You can ask to see, correct or delete personal data I hold about you, or object to its use,
       by emailing <a class="link" href="mailto:napunjani@gmail.com">napunjani@gmail.com</a>. If you
@@ -68,10 +73,10 @@
       block cookies in your browser settings; the site still works.
     </p>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">Children</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">Children</h2>
     <p>The site is not aimed at children under 16.</p>
 
-    <h2 class="text-xl font-semibold pt-4 text-[color:var(--ink)]">Changes</h2>
+    <h2 class="text-xl font-semibold pt-4 -mb-3 text-[color:var(--ink)]">Changes</h2>
     <p>I may update this policy. The date at the top shows the latest version.</p>
   </div>
 </section>

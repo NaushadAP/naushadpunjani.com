@@ -37,7 +37,10 @@
 
 {#if visible}
   <div class="consent" class:shown role="region" aria-label="Cookie consent">
-    <p class="consent-text">This site uses cookies to understand how visitors use it.</p>
+    <p class="consent-text">
+      I use Microsoft Clarity to see how visitors use this site: clicks, scrolling and session replays. It sets cookies only if you accept.
+      <a class="consent-link" href="/privacy">Privacy policy</a>
+    </p>
     <div class="consent-actions">
       <button type="button" class="consent-btn consent-no" on:click={() => choose('denied')}>No thanks</button>
       <button type="button" class="consent-btn consent-yes" on:click={() => choose('granted')}>Accept</button>
@@ -78,7 +81,6 @@
   .consent-actions {
     display: flex;
     gap: 8px;
-    justify-content: flex-end;
   }
   .consent-btn {
     min-height: 44px;
@@ -94,45 +96,38 @@
   .consent-btn:active {
     transform: scale(0.98);
   }
-  .consent-yes {
-    background: var(--accent);
-    color: var(--bg);
-  }
-  .consent-yes:hover {
-    background: color-mix(in srgb, var(--accent) 88%, var(--ink));
-  }
-  .consent-no {
+  .consent-btn {
     background: transparent;
     color: var(--ink);
-    border-color: var(--line);
   }
-  .consent-no:hover {
+  .consent-btn:hover {
     background: var(--accent-soft);
+  }
+  .consent-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 2px 0;
+  }
+  .consent-link:hover {
+    color: var(--accent);
+  }
+  .consent-actions {
+    justify-content: stretch;
+  }
+  .consent-btn {
+    flex: 1 1 0;
   }
   @media (max-width: 480px) {
     .consent {
       left: 12px;
       bottom: 12px;
       width: calc(100vw - 24px);
-      flex-direction: row;
-      align-items: center;
-      padding: 10px 12px;
+      padding: 14px;
+      gap: 12px;
     }
     .consent-text {
-      flex: 1 1 auto;
-      min-width: 0;
-      font-size: 12px;
-    }
-    .consent-actions {
-      flex: 0 0 auto;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .consent-btn {
-      min-height: 44px;
-      padding: 0 12px;
-      white-space: nowrap;
-      width: 100%;
+      font-size: 12.5px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
