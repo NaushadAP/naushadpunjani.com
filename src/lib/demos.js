@@ -111,7 +111,7 @@ export const demos = [
     lines: [
       'Weftroom: a client portal for a fictional agency, Alder & Quill. Staff and clients each get their own view.',
       'Clients approve deliverables or request changes, comment on each project, upload files and see their invoices.',
-      'Each client sees only their own work, and staff notes never reach the client view.'
+      'Each client sees only their own work, and internal-only items never reach the client view.'
     ],
     tech: ['Next.js', 'Cloudflare D1', 'Sign-in and roles', 'Accessibility'],
     status: 'Built and tested',
@@ -125,8 +125,7 @@ export const demos = [
     mockup: 'listings',
     mockupAlt: 'Illustration of a patient request pipeline board.',
     name: 'Lightweight CRM with patient portal',
-    offer: 'landing-page',
-    offerLabel: 'Landing page or small web app',
+    kindLabel: 'A web app I built',
     fictional: 'Margalla Smile Dental',
     lines: [
       'A pipeline board for a fictional clinic: chat leads arrive as new, then contacted, booked, won or lost.',
@@ -144,8 +143,7 @@ export const demos = [
     mockup: 'chart',
     mockupAlt: 'Illustration of a live call queue wall-board.',
     name: 'Live call-queue wall-board',
-    offer: 'landing-page',
-    offerLabel: 'Landing page or small web app',
+    kindLabel: 'A live dashboard I built',
     fictional: 'Harbor & Pine Support',
     lines: [
       'A live wall-board on a real open-source phone system (Asterisk) for a fictional support team.',
@@ -171,7 +169,7 @@ export const demos = [
       'Optional daily reminders for each habit, a home-screen widget, and backup and restore to a file.'
     ],
     tech: ['React Native', 'Expo', 'Offline first', 'TalkBack labels'],
-    status: 'Coming to Google Play',
+    status: 'Android app, Play release planned',
     pending: true,
     statusDetail: '94 automated tests',
     note: 'Screens are rendered from the app itself, not captured on a phone.',
