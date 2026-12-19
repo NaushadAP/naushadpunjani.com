@@ -39,6 +39,25 @@ export const demos = [
     group: 'ai'
   },
   {
+    slug: 'n8n-lead-automation',
+    group: 'ai',
+    mockup: 'inbox',
+    mockupAlt: 'Illustration of a lead follow-up inbox with draft replies.',
+    name: 'Website lead follow-up automation',
+    kindLabel: 'An automation I built',
+    fictional: 'Harborlight Renovations',
+    lines: [
+      'A lead form for a fictional renovation firm, Harborlight Renovations. Each enquiry is checked, saved and sorted into hot, warm or cold by an AI model.',
+      'A draft reply waits for your team to approve. Nothing is sent to a customer automatically, and anything the AI cannot read is flagged for a person.',
+      'No double replies, spam gets no answer, and you get a one-page digest of new leads every morning.'
+    ],
+    tech: ['n8n', 'Ollama local AI', 'Mailpit', 'Node.js'],
+    status: 'Built and tested',
+    statusDetail: '46 automated tests',
+    note: 'Walkthrough on request. Runs locally for now: the AI runs on one laptop and test mail goes to a local inbox, so no real emails are sent.',
+    hue: 'c'
+  },
+  {
     slug: 'clinic-chatbot',
     mockup: 'chat',
     mockupAlt:
